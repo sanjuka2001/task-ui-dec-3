@@ -16,17 +16,14 @@
               {{ row.location }}
             </h3>
             <div class="flex flex-row justify-between items-center mt-1">
-              <inline-svg
+              <img
                 :id="`flow-meter-${row.deviceKey}`"
                 class="fuel-tank-icon"
                 :class="row.deviceKey"
-                :src="require('@/assets/images/diagrams/flow-meter.svg')"
+                :src="require('@/assets/images/diagrams/pond-icon.png')"
                 @loaded="svgMounted($event)"
               />
-              <div class="flex flex-col justify-center items-center w-40">
-                <div>Last Hour <br> {{ row.lastHourVolume }} litre</div>
-                <div class="text-center">Today <br>{{ row.lastDayVolume }} litre</div>
-              </div>
+              
             </div>
             <div class="flex flex-row justify-between items-center mt-1">
               <div class="flex flex-col justify-center items-center">

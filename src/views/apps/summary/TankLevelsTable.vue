@@ -1,50 +1,76 @@
-<!-- eslint-disable vue/html-indent -->
 <template>
-  <div class="w-full p-1">
-    <div class="overflow-x-auto">
-      <h2 class="text-center">{{ currentTime }}</h2>
+  <div class="w-full p-2">
+    <div class="max-w-7xl mx-auto">
+      
+      <h2 class="text-center m-0 p-0 leading-none text-xl text-gray-800 font-bold">
+        {{ currentTime }}
+      </h2>
 
-      <div class="grid md:grid-cols-2">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center mt-0 pt-0">
+        
         <div
-          class="flex justify-center"
           v-for="row in rows"
           :key="row.deviceKey"
+          class="flex justify-center w-full"
         >
           <div
-            class="bg-white shadow rounded-lg mb-2 text-xl text-dark font-bold border-3 device-card p-1 cursor-pointer"
+            class="bg-white rounded-lg border-2 device-card p-2 cursor-pointer flex flex-col justify-between transition-all duration-200"
             @click="openChart(row.deviceKey)"
           >
-            <h3 class="text-center mb-0">
-              {{ row.location }}
-            </h3>
-            <div class="flex flex-row justify-between items-center mt-1">
-              <inline-svg
-                :id="`fuel-tank-${row.deviceKey}`"
-                class="fuel-tank-icon"
-                :class="row.deviceKey"
-                :src="require('@/assets/images/diagrams/fuel-tank.svg')"
-                @loaded="svgMounted($event)"
-              />
-              <div class="flex flex-col justify-center items-center">
-                <div>Level {{ row.level }} cm</div>
-                <div class="text-center">Stock {{ row.volume }} litre</div>
+            <div class="pb-1 mb-0 border-b-0">
+              <h3 class="text-center text-lg font-bold text-gray-900 leading-tight px-1">
+                {{ row.location }}
+              </h3>
+            </div>
+
+            <div class="flex flex-row items-center justify-between mb-1 flex-grow">
+              
+              <div class="w-1/2 flex justify-start">
+                <img
+                  :id="`tank-icon-${row.deviceKey}`"
+                  class="tank-icon"
+                  :class="row.deviceKey"
+                  :src="require('@/assets/images/diagrams/pond-icon.png')"
+                  @loaded="svgMounted($event)"
+                />
+              </div>
+
+              <div class="w-1/2 flex flex-col justify-center items-center pl-1">
+                <span class="text-black font-medium font-bold mb-0">
+                  Fill Percentage
+                </span>
+                
+                <span class="text-xl font-bold text-black leading-none mt-1">
+                  {{ row.fillPercentage }}
+                </span>
               </div>
             </div>
-            <div class="flex flex-row justify-between items-center mt-1">
-              <div class="flex flex-col justify-center items-center">
+
+            <div class="flex flex-row justify-between items-start mt-0 pt-1">
+              
+              <div class="flex flex-col justify-start items-start">
                 <img
-                  class="w-8"
+                  class="w-6 mb-0"
                   :src="appIcons['battery-' + row.batteryStatus]"
+                  alt="Battery Status"
                 />
-                <p class="mb-0">{{ row.battery }}</p>
+                <p class="mb-0 text-sm font-bold text-gray-700 leading-none mt-0">
+                  {{ row.battery }} <span v-if="row.battery" class="text-xxs font-normal text-gray-500"></span>
+                  <span v-else>-</span>
+                </p>
               </div>
-              <div class="flex flex-col justify-center items-center">
+
+              <div class="flex flex-col justify-end items-center">
                 <img
-                  class="w-8"
+                  class="w-6 mb-0"
                   :src="appIcons['wifi-' + row.communicationStatus]"
+                  alt="Connection Status"
                 />
-                <p class="mb-0">{{ row.time }}</p>
+                <p class="mb-0 text-sm text-black font-bold whitespace-no-wrap leading-none mt-0">
+                  {{ row.time }}
+                </p>
               </div>
+
             </div>
           </div>
         </div>
@@ -56,6 +82,7 @@
 <script>
 import appIcons from "@/@leecom/app-icons";
 import InlineSvg from "vue-inline-svg";
+import tankData from "@/data/tanks.json"; 
 
 export default {
   components: {
@@ -65,59 +92,31 @@ export default {
     return {
       rows: [],
       MODULE_NAME: "summaryModule",
-      key: this.$moment().valueOf(),
       appIcons,
-      lastUpdated: "loading...",
-      currentTime: "loading..",
+      currentTime: "Loading...",
     };
   },
   methods: {
     fetchTableData() {
-      this.$store
-        .dispatch(`${this.MODULE_NAME}/fetchSummaryTable`, {
-          table: "tank-level",
-        })
-        .then((response) => {
-          this.rows = response;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+      this.rows = tankData;
     },
+
     updateTime() {
-      this.currentTime = this.$moment().format("HH:mm:ss  DD MMMM YYYY");
+      this.currentTime = this.$moment().format("HH:mm:ss DD MMMM YYYY");
     },
     openChart(deviceKey) {
       this.$router.push({
         name: "tanks",
-        query: {
-          deviceKey,
-        },
+        query: { deviceKey },
       });
-    },
-    updateLevelIndicator(deviceKey, level, maxLevel) {
-      const rect = document.querySelector(
-        `#fuel-tank-${deviceKey} #level-indicator`
-      );
-      if (rect) {
-        const maxHeight = 115; // Height when level is zero
-        const minHeight = 0; // Height when at max level
-
-        const calculatedHeight = maxHeight - (level / maxLevel) * maxHeight;
-
-        // rect.setAttribute("height", calculatedHeight);
-        rect.style.height = `${calculatedHeight}px`;
-      }
     },
     svgMounted(event) {
-      this.rows.forEach((row) => {
-        this.updateLevelIndicator(row.deviceKey, row.level, row.maxLevel);
-      });
     },
   },
   created() {
     this.fetchTableData();
     this.updateTime();
+
     setInterval(() => {
       this.updateTime();
     }, 1000);
@@ -134,11 +133,27 @@ export default {
 }
 
 .device-card {
-  border-color: #000000;
-  max-width: 300px;
+  border-color: #000000; 
+  border-width: 2px;
+  
+  max-width: 280px;  
+  min-height: 150px; 
+  width: 100%;       
+  
+  background-color: #ffffff;
 }
 
-.fuel-tank-icon {
-  max-height: 78px;
+.device-card:hover {
+  border-color: #333333;
+}
+
+.tank-icon {
+  max-height: 60px;
+  width: auto;
+  display: block;
+}
+
+.text-xxs {
+  font-size: 0.60rem;
 }
 </style>
