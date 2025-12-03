@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-6xl mx-auto mb-20">
     <tank-levels-table />
-    <flow-meter-card />
+   
     <busy-modal :card="busyCard" />
   </div>
 </template>
