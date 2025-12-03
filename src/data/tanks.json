@@ -1,0 +1,72 @@
+[
+  {
+    "location": "DD6 (Digdola Big Pond)",
+    "fillPercentage": "--",
+    "battery": "--",
+    "time": "2025-12-03 12:10:00",
+    "communicationStatus": "red",
+    "batteryStatus": "gray",
+    "deviceKey": "6isrqimgjj8k",
+    "changeIndicator": "down"
+  },
+  {
+    "location": "DD7 (Digdola Stock Pond)",
+    "fillPercentage": "--",
+    "battery": "--",
+    "time": "2025-12-03 12:07:00",
+    "communicationStatus": "red",
+    "batteryStatus": "gray",
+    "deviceKey": "jlk45gfd88hk",
+    "changeIndicator": "down"
+  },
+  {
+    "location": "DD11 (Digdola Boundary Pond)",
+    "fillPercentage": "--",
+    "battery": "--",
+    "time": "2025-12-03 12:07:00",
+    "communicationStatus": "red",
+    "batteryStatus": "gray",
+    "deviceKey": "98fhgk54lmn0",
+    "changeIndicator": "down"
+  },
+  {
+    "location": "MNC 2 (MNC Big Pond)",
+    "fillPercentage": "0 %",
+    "battery": "3.84",
+    "time": "2025-10-14 15:16:00",
+    "communicationStatus": "red",
+    "batteryStatus": "green",
+    "deviceKey": "b67dfhgnc934",
+    "changeIndicator": null
+  },
+  {
+    "location": "MNC 3 (MNC Stock Pond)",
+    "fillPercentage": "--",
+    "battery": "--",
+    "time": "2025-04-11 13:33:00",
+    "communicationStatus": "red",
+    "batteryStatus": "gray",
+    "deviceKey": "x9fg46jklzop",
+    "changeIndicator": null
+  },
+  {
+    "location": "Mill 1500 Pond",
+    "fillPercentage": "--",
+    "battery": "--",
+    "time": "2025-12-03 12:11:00",
+    "communicationStatus": "red",
+    "batteryStatus": "gray",
+    "deviceKey": "qwe89tyui56z",
+    "changeIndicator": "down"
+  },
+  {
+    "location": "Mill 750 Pond",
+    "fillPercentage": "--",
+    "battery": "--",
+    "time": "2025-12-03 12:11:00",
+    "communicationStatus": "red",
+    "batteryStatus": "gray",
+    "deviceKey": "ghr45yplq290",
+    "changeIndicator": "down"
+  }
+]
